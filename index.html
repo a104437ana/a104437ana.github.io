@@ -47,55 +47,8 @@
         </script>
         <script src="/assets/js/main.js" defer></script>
         <script src="/assets/js/home.js" defer></script>
-        <script>
-            (function () {
-                const root = document.documentElement;
-                const savedTheme = localStorage.getItem('theme');
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                if (savedTheme ? savedTheme === 'dark' : prefersDark) root.classList.add('dark-mode');
-            })();
-        </script>
     </head>
     <body>
-        <nav class="navbar" id="navbar">
-            <div class="navbar-inner">
-                <a href="#home" class="navbar-brand"><span class="w3-text-pink">Ana Sá Oliveira</span></a>
-                <div class="navbar-icons">
-                    <button class="navbar-icon-btn" id="theme-toggle"><img class="fab-emoji" id="theme-icon" src="assets/icons/emoji-moon.png" alt="Toggle theme"></button>
-                    <button class="navbar-icon-btn" id="lang-toggle">
-                        <img class="important lang-icon" id="lang-icon">
-                    </button>
-                </div>
-                <div class="navbar-right">
-                    <div class="navbar-links">
-                        <a href="#about" data-pt="Sobre">About</a>
-                        <a href="#experience" data-pt="Experiência">Experience</a>
-                        <a href="#education" data-pt="Educação">Education</a>
-                        <a href="#projects" data-pt="Projetos">Projects</a>
-                        <a href="#languages" data-pt="Línguas">Languages</a>
-                        <a href="#hackathons" data-pt="Hackathons">Hackathons</a>
-                        <a href="#cv" data-pt="CV">CV</a>
-                        <a href="#contact" data-pt="Contactos">Contact</a>
-                        <a href="#end" data-pt="Fim">End</a>
-                    </div>
-                    <button class="navbar-toggle" id="navbar-toggle" aria-label="Menu" aria-expanded="false">
-                        <span></span><span></span><span></span>
-                    </button>
-                </div>
-            </div>
-        </nav>
-        <div class="navbar-overlay" id="navbar-overlay"></div>
-        <div class="navbar-drawer" id="navbar-drawer">
-            <a href="#about" data-pt="Sobre">About</a>
-            <a href="#experience" data-pt="Experiência">Experience</a>
-            <a href="#education" data-pt="Educação">Education</a>
-            <a href="#projects" data-pt="Projetos">Projects</a>
-            <a href="#languages" data-pt="Línguas">Languages</a>
-            <a href="#hackathons" data-pt="Hackathons">Hackathons</a>
-            <a href="#cv" data-pt="CV">CV</a>
-            <a href="#contact" data-pt="Contactos">Contact</a>
-            <a href="#end" data-pt="Fim">End</a>
-        </div>
         <!-- Chat feature: not in use for now, kept for later.
         <button class="fab fab--chat fab--outline" id="chat-toggle"><img class="fab-emoji dark" src="assets/icons/emoji-chat.png" alt="Chat"></button>
 
@@ -110,15 +63,6 @@
             </div>
         </div>
         -->
-        <script>
-            (function () {
-                const savedTheme = localStorage.getItem('theme');
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                if (savedTheme ? savedTheme === 'dark' : prefersDark) {
-                    document.getElementById('theme-icon').src = 'assets/icons/emoji-sun.png';
-                }
-            })();
-        </script>
         <div id="loader">
             <div class="w3-spin">
                 <img class="dark loader-icon" src="assets/icons/loading.png">
@@ -126,66 +70,44 @@
         </div>
         <!-- Home -->
         <div id="home" class="section section--home">
+            <div class="hero-lang-toggle">
+                <button class="lang-btn" id="lang-toggle-btn" data-lang="en" type="button">EN</button>
+            </div>
             <div class="hero-flex">
                 <div class="hero-mobile w3-content w3-container w3-center">
                     <div class="hero-polaroid">
-                        <img src="assets/img/Ana_Sa_Oliveira.png" class="important profile-img profile-img--mobile" alt="Ana Sá Oliveira">
+                        <div class="photo-backdrop">
+                            <img src="assets/img/Ana_Sa_Oliveira.png" class="important profile-img profile-img--mobile" alt="Ana Sá Oliveira">
+                        </div>
                     </div>
-                    <div class="hero-greeting" data-pt="Olá, eu sou a">Hello, I'm</div>
-                    <div class="big w3-xxxlarge">
-                        <b><div class="w3-text-pink">Ana Sá Oliveira</div></b>
-                    </div>
-                    <div class="small w3-xxlarge">
-                        <b><div class="w3-text-pink">Ana Sá Oliveira</div></b>
-                    </div>
-                    <div class="big hero-role--lg">
-                        <b data-pt="Engenheira Informática">Software Engineer</b>
-                    </div>
-                    <div class="small hero-role--sm">
-                        <b data-pt="Engenheira Informática">Software Engineer</b>
-                    </div>
-                    <div class="hero-links--mobile">
-                        <a href="https://github.com/a104437ana" target="_blank">GitHub</a>
-                        <span data-pt='<a href="https://www.linkedin.com/in/ana-sá-oliveira/pt" target="_blank" rel="noopener noreferrer" class="ml-20">LinkedIn</a>'>
-                            <a href="https://www.linkedin.com/in/ana-sá-oliveira/en" target="_blank" rel="noopener noreferrer" class="ml-20">LinkedIn</a>
-                        </span><br>
-                        <span data-pt='<a href="assets/cv/pt/Ana_Sa_Oliveira_CV.pdf" target="_blank" class="ml-20">CV</a>'>
-                            <a href="assets/cv/en/Ana_Sa_Oliveira_CV.pdf" target="_blank" class="ml-20">CV</a>
-                        </span>
-                        <a href="#contact" class="ml-20" data-pt="Contactos">Contact</a>
-                    </div>
+                    <div class="hero-intro">
+                        <p data-pt='Olá, eu sou<br><b class="hero-name-inline w3-text-pink">Ana Sá Oliveira</b><br><b class="hero-role-inline">Engenheira Informática</b>'>
+                            Hello, I am<br><b class="hero-name-inline w3-text-pink">Ana Sá Oliveira</b><br><b class="hero-role-inline">Software Engineer</b>
+                        </p>
+                        <p data-pt='<a href="https://github.com/a104437ana" target="_blank">GitHub</a> · <a href="https://www.linkedin.com/in/ana-sá-oliveira/pt" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="assets/cv/pt/Ana_Sa_Oliveira_CV.pdf" target="_blank">CV</a>'>
+                            <a href="https://github.com/a104437ana" target="_blank">GitHub</a> · <a href="https://www.linkedin.com/in/ana-sá-oliveira/en" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="assets/cv/en/Ana_Sa_Oliveira_CV.pdf" target="_blank">CV</a>
+                        </p>                    </div>
                 </div>
                 <div class="w3-container hero-desktop">
                     <div class="hero-row">
                         <div class="hero-polaroid">
-                            <img src="assets/img/Ana_Sa_Oliveira.png" class="important profile-img profile-img--desktop" alt="Ana Sá Oliveira">
+                            <div class="photo-backdrop">
+                                <img src="assets/img/Ana_Sa_Oliveira.png" class="important profile-img profile-img--desktop" alt="Ana Sá Oliveira">
+                            </div>
                         </div>
                         <div class="w3-center">
-                            <div class="hero-greeting hero-greeting--desktop" data-pt="Olá, eu sou a">Hello, I'm</div>
-                            <b class="hero-name--desktop w3-text-pink">Ana Sá Oliveira</b>
-                            <b data-pt="Engenheira Informática" class="hero-role--desktop">Software Engineer</b>
-                            <div class="hero-links--desktop">
-                                <a href="https://github.com/a104437ana" target="_blank">GitHub</a>
-                                <span data-pt='<a href="https://www.linkedin.com/in/ana-sá-oliveira/pt" target="_blank" rel="noopener noreferrer" class="ml-20">LinkedIn</a>'>
-                                    <a href="https://www.linkedin.com/in/ana-sá-oliveira/en" target="_blank" rel="noopener noreferrer" class="ml-20">LinkedIn</a>
-                                </span>
-                                <span data-pt='<a href="assets/cv/pt/Ana_Sa_Oliveira_CV.pdf" target="_blank" class="ml-20">CV</a>'>
-                                    <a href="assets/cv/en/Ana_Sa_Oliveira_CV.pdf" target="_blank" class="ml-20">CV</a>
-                                </span>
-                                <a href="#contact" class="ml-20" data-pt="Contactos">Contact</a>
+                            <div class="hero-intro hero-intro--desktop">
+                                <p data-pt='Olá, eu sou<br><b class="hero-name-inline w3-text-pink">Ana Sá Oliveira</b><br><b class="hero-role-inline">Engenheira Informática</b>'>
+                                    Hello, I am<br><b class="hero-name-inline w3-text-pink">Ana Sá Oliveira</b><br><b class="hero-role-inline">Software Engineer</b>
+                                </p>
+                                <p data-pt='<a href="https://github.com/a104437ana" target="_blank">GitHub</a> · <a href="https://www.linkedin.com/in/ana-sá-oliveira/pt" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="assets/cv/pt/Ana_Sa_Oliveira_CV.pdf" target="_blank">CV</a>'>
+                                    <a href="https://github.com/a104437ana" target="_blank">GitHub</a> · <a href="https://www.linkedin.com/in/ana-sá-oliveira/en" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="assets/cv/en/Ana_Sa_Oliveira_CV.pdf" target="_blank">CV</a>
+                                </p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <h3>
-                <div id="scroll-indicator" class="scroll-indicator">
-                    <span data-pt="Deslize para ver mais">Scroll to see more</span>
-                    <svg class="important dark scroll" xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="#000000">
-                        <path d="M446.67-800v513l-240-240L160-480l320 320 320-320-46.67-47-240 240v-513h-66.66Z"/>
-                    </svg>
-                </div>
-            </h3>
         </div>
         <!-- About -->
         <div id="about" class="section section--border-top">
@@ -194,7 +116,7 @@
                     <br>
                     <br>
                     <div class="w3-xxlarge">
-                        <b><div class="w3-text-pink" data-pt="Sobre">   About</div></b>
+                        <b><div class="section-title-color" data-pt="Sobre">   About</div></b>
                     </div>
                     <br>
                     <h4 class="about-content">
@@ -226,7 +148,7 @@
                     <br>
                     <br>
                     <div class="w3-xxlarge w3-center">
-                        <b><div class="w3-text-pink" data-pt="Experiência">Experience</div></b>
+                        <b><div class="section-title-color" data-pt="Experiência">Experience</div></b>
                     </div>
                     <br>
                     <h4>
@@ -282,7 +204,7 @@
                     <br>
                     <br>
                     <div class="w3-xxlarge w3-center">
-                        <b><div class="w3-text-pink" data-pt="Educação">Education</div></b>
+                        <b><div class="section-title-color" data-pt="Educação">Education</div></b>
                     </div>
                     <br>
                     <h4>
@@ -335,14 +257,14 @@
                 </div>
             </div>
         </div>
-        <!-- Projects -->
+        <!-- Projects
         <div id="projects" class="section section--border-top">
             <div class="section-inner">
                 <div class="w3-container w3-content w3-margin projects-content">
                     <br>
                     <br>
                     <div class="w3-xxlarge">
-                        <b><div class="w3-text-pink" data-pt="Projetos">Projects</div></b>
+                        <b><div class="section-title-color" data-pt="Projetos">Projects</div></b>
                     </div>
                     <h4>
                         <span data-pt="Aqui está uma apresentação de alguns projetos em que trabalhei. Para mais projetos e detalhes, consulte o meu">Here’s a showcase of some projects I’ve worked on. For more details and additional projects, check out my</span>
@@ -440,6 +362,7 @@
                 </div>
             </div>
         </div>
+        -->
         <!-- Languages -->
         <div id="languages" class="section section--border-top">
             <div class="section-inner">
@@ -447,7 +370,7 @@
                     <br>
                     <br>
                     <div class="w3-xxlarge w3-center">
-                        <b><div class="w3-text-pink" data-pt="Línguas">Languages</div></b>
+                        <b><div class="section-title-color" data-pt="Línguas">Languages</div></b>
                     </div>
                     <br>
                     <h4>
@@ -468,7 +391,7 @@
                             <div class="w3-rest">
                                 <div class="w3-margin-left">
                                     <b data-pt="Inglês">English</b><br>
-                                    <b data-pt="B2 (Intermédio Superior)">B2 (Upper-intermediate)</b><br>
+                                    <b data-pt="C1 (Avançado)">C1 (Advanced)</b><br>
                                     <span class="w3-hide-small" data-pt="O inglês é falado por mais de 1,4 mil milhões de pessoas em todo o mundo! ">English is spoken by over 1.4 billion people worldwide! </span>
                                     <span data-pt="Aprendi inglês na escola e continuo a melhorá-lo todos os dias.">I learned English at school and continue improving it every day.</span>
                                 </div>
@@ -487,7 +410,7 @@
                     <br>
                     <br>
                     <div class="w3-xxlarge w3-center">
-                        <b><div class="w3-text-pink" data-pt="Hackathons">Hackathons</div></b>
+                        <b><div class="section-title-color" data-pt="Hackathons">Hackathons</div></b>
                     </div>
                     <br>
                     <h4>
@@ -514,6 +437,41 @@
                 </div>
             </div>
         </div>
+        <!-- Volunteering -->
+        <div id="volunteering" class="section section--border-top">
+            <div class="section-inner">
+                <div class="w3-container w3-content w3-margin">
+                    <br>
+                    <br>
+                    <div class="w3-xxlarge w3-center">
+                        <b><div class="section-title-color" data-pt="Voluntariado">Volunteering</div></b>
+                    </div>
+                    <br>
+                    <h4>
+                    <div class="w3-row">
+                        <div class="w3-col col-auto">
+                            <a href="https://escutismo.pt/" target="_blank" rel="noopener noreferrer">
+                                <img src="assets/icons/scouts.jpeg" class="logo-110" alt="Corpo Nacional de Escutas">
+                            </a>
+                        </div>
+                        <div class="w3-rest">
+                            <div class="w3-margin-left">
+                                <a href="https://escutismo.pt/" target="_blank" rel="noopener noreferrer" class="no-underline"><b data-pt="Corpo Nacional de Escutas">Corpo Nacional de Escutas (Portuguese Scouts Association)</b></a><br>
+                                Braga, Portugal <br>
+                                <span data-pt="Set. 2010 – Ago. 2019">Sep. 2010 – Aug. 2019</span> <span data-pt="(9 anos)">(9 years)</span><br>
+                                <span data-pt="Participação ativa em atividades dos Escuteiros, incluindo acampamentos, cerimónias<br>e projetos de serviço comunitário.">
+                                Active participation in scouting activities, including camps, ceremonies<br>and community service projects.
+                                </span>
+                                <br>
+                                <br>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    </h4>
+                </div>
+            </div>
+        </div>
         <!-- CV -->
         <div id="cv" class="section section--border-top section--border-bottom">
             <div class="section-inner">
@@ -521,7 +479,7 @@
                     <br>
                     <br>
                     <div class="w3-xxlarge w3-center">
-                        <b><div class="w3-text-pink" data-pt="Curriculum Vitae / Currículo">Curriculum Vitae / Resume</div></b>
+                        <b><div class="section-title-color" data-pt="Curriculum Vitae / Currículo">Curriculum Vitae / Resume</div></b>
                     </div>
                     <br>
                     <h4>
@@ -562,7 +520,7 @@
                     <br>
                     <br>
                     <div class="w3-xxlarge w3-center">
-                        <b><div class="w3-text-pink" data-pt="Contactos">Contact</div></b>
+                        <b><div class="section-title-color" data-pt="Contactos">Contact</div></b>
                     </div>
                     <br>
                     <h4 class="w3-center">
@@ -661,30 +619,6 @@
                         <a href="https://ana.is-a.dev/" target="_blank" data-pt="Portfólio">Portfolio</a><span data-pt=" (este website)"> (this website)</span>
                         <br>
                         <br>
-                        <br>
-                    </h4>
-                </div>
-            </div>
-        </div>
-        <!-- End -->
-        <div id="end" class="section section--border-top">
-            <div class="section-inner">
-                <div class="w3-container w3-content w3-margin-left w3-margin-right w3-margin-top w-900">
-                    <br>
-                    <div class="w3-xxlarge w3-center">
-                        <b><div class="w3-text-pink w3-margin-top" data-pt="&nbsp;&nbsp;Obrigado pela visita!">Thank you for visiting!</div></b>
-                    </div>
-                    <br>
-                    <h4>
-                        <div class="margin-lr-20 w3-center">
-                            <span data-pt="Este é o meu website, o meu cantinho na internet. Espero que tenhas gostado dele.">This is my website, my little corner of the internet. I hope you enjoyed it.</span>
-                        </div>
-                        <div class="w3-center end-gif-wrap">
-                            <img src="assets/img/fun.gif" alt="Fun gif" class="end-gif">
-                        </div>
-                        <div class="w3-center w3-text-pink end-goodbye">
-                            <b data-pt="Adeus!">Goodbye!</b>
-                        </div>
                         <br>
                     </h4>
                 </div>
