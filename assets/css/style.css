@@ -856,3 +856,36 @@ button,
     bottom: 12px;
   }
 }
+
+@media (max-width: 600px) {
+    .logo-110 {
+        width: 50px;
+    }
+    .flag-icon {
+        width: 50px;
+    }
+    .section-title-color {
+        text-align: left;
+    }
+    #home .hero-mobile {
+        padding-top: 38px;
+    }
+}
+
+/* Language toggle */
+.hero-lang-toggle--mobile {
+    display: none;
+}
+
+@media (max-width: 1200px) {
+    .hero-lang-toggle:not(.hero-lang-toggle--mobile) {
+        display: none;
+    }
+
+    .hero-lang-toggle--mobile {
+        display: flex;
+        position: static;
+        justify-content: center;
+        margin-top: 20px;
+    }
+}
