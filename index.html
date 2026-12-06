@@ -49,26 +49,11 @@
         <script src="/assets/js/home.js" defer></script>
     </head>
     <body>
-        <!-- Chat feature: not in use for now, kept for later.
-        <button class="fab fab--chat fab--outline" id="chat-toggle"><img class="fab-emoji dark" src="assets/icons/emoji-chat.png" alt="Chat"></button>
-
-        <div class="chat-panel" id="chat-panel">
-            <div class="chat-panel-header">
-                <span>Chat</span>
-                <span class="chat-panel-close" id="chat-close">&times;</span>
-            </div>
-            <div class="chat-panel-body" id="chat-body"></div>
-            <div class="chat-panel-input">
-                <input type="text" data-pt="Escreve uma mensagem..." placeholder="Type a message..." id="chat-input" autocomplete="off" spellcheck="false">
-            </div>
-        </div>
-        -->
         <div id="loader">
             <div class="w3-spin">
                 <img class="dark loader-icon" src="assets/icons/loading.png">
             </div>
         </div>
-        <!-- Home -->
         <div id="home" class="section section--home">
             <div class="hero-lang-toggle">
                 <button class="lang-btn" id="lang-toggle-btn" data-lang="en" type="button">EN</button>
@@ -111,7 +96,6 @@
                 </div>
             </div>
         </div>
-        <!-- About -->
         <div id="about" class="section section--border-top">
             <div class="section-inner">
                 <div class="w3-container w3-content w3-margin">
@@ -123,13 +107,13 @@
                     <br>
                     <h4 class="about-content">
                         <span data-pt="Eu sou a <b>Ana Sá Oliveira</b>, uma <b>engenheira informática</b> de">
-                        I’m <b>Ana Sá Oliveira</b>, a
+                        I'm <b>Ana Sá Oliveira</b>, a
                         </span>
                         <span id="years">21</span><span data-pt=' anos, natural de Braga, Portugal.'>-year-old <b>software engineer</b> from Braga, Portugal.</span>
                         <br>
                         <br>
                         <span data-pt='Estou no segundo ano do <b>Mestrado em Engenharia Informática</b> na <b><a href="https://www.uminho.pt" target="_blank" rel="noopener noreferrer" class="no-underline">Universidade do Minho</a></b>.'>
-                        I'm in the second year of my <b>Master’s degree in Software Engineering</b> at the <b><a href="https://www.uminho.pt" target="_blank" rel="noopener noreferrer" class="no-underline">Universidade do Minho</a></b>.
+                        I'm in the second year of my <b>Master's degree in Software Engineering</b> at the <b><a href="https://www.uminho.pt" target="_blank" rel="noopener noreferrer" class="no-underline">Universidade do Minho</a></b>.
                         </span>
                         <br>
                         <br>
@@ -143,7 +127,6 @@
                 </div>
             </div>
         </div>
-        <!-- Experience -->
         <div id="experience" class="section section--border-top">
             <div class="section-inner">
                 <div class="w3-container w3-content w3-margin">
@@ -199,7 +182,6 @@
                 </div>
             </div>
         </div>
-        <!-- Education -->
         <div id="education" class="section section--border-top">
             <div class="section-inner">
                 <div class="w3-container w3-content w3-margin">
@@ -245,7 +227,7 @@
                         </div>
                         <div class="w3-rest">
                             <div class="w3-margin-left">
-                                <b>Escola Básica e Secundária de Vale D’Este, Viatodos, Barcelos</b> <br>
+                                <b>Escola Básica e Secundária de Vale D'Este, Viatodos, Barcelos</b> <br>
                                 Braga, Portugal <br>
                                 2019–2022 <span data-pt="(3 anos)">(3 years)</span><br>
                                 <span data-pt='Ensino Secundário (Curso Científico-Humanístico de Ciências e Tecnologias)'>
@@ -259,113 +241,6 @@
                 </div>
             </div>
         </div>
-        <!-- Projects
-        <div id="projects" class="section section--border-top">
-            <div class="section-inner">
-                <div class="w3-container w3-content w3-margin projects-content">
-                    <br>
-                    <br>
-                    <div class="w3-xxlarge">
-                        <b><div class="section-title-color" data-pt="Projetos">Projects</div></b>
-                    </div>
-                    <h4>
-                        <span data-pt="Aqui está uma apresentação de alguns projetos em que trabalhei. Para mais projetos e detalhes, consulte o meu">Here’s a showcase of some projects I’ve worked on. For more details and additional projects, check out my</span>
-                        <a href="https://github.com/a104437ana" target="_blank" rel="noopener noreferrer">GitHub</a>.
-                    </h4>
-                    <br>
-                    <div class="w3-content w3-display-container w3-center">
-                        <div>
-                            <div class="w3-card-4 w3-white">
-                                <br>
-                                <h2 class="w3-margin-left w3-margin-right">
-                                    <a href="https://github.com/a104437ana/sakura-garden" target="_blank" rel="noopener noreferrer"><img class="dark icon-30" src="assets/icons/GitHub.png" alt="GitHub" /></a>
-                                    <a href="https://github.com/a104437ana/sakura-garden" target="_blank" rel="noopener noreferrer">
-                                        <b>sakura-garden</b>
-                                    </a>
-                                    <a href="https://github.com/a104437ana/sakura-garden/stargazers" target="_blank" rel="noopener noreferrer">
-                                        <img src="https://repo-stars.vercel.app/api/stars-badge?repo=a104437ana%2Fsakura-garden" alt="sakura-garden stars" />
-                                    </a>
-                                </h2>
-                                <h4><b><a href="https://sakura-garden.vercel.app" target="_blank" rel="noopener noreferrer" class="w3-text-pink">sakura-garden.vercel.app</a></b></h4>
-                                <h4 data-pt="Um jardim de contribuições do GitHub para o seu README">A GitHub contributions garden for your README</h4>
-                                <a href="https://sakura-garden.vercel.app" target="_blank" rel="noopener noreferrer">
-                                <div class="scroll-x">
-                                    <img class="theme-image1" src="https://sakura-garden.vercel.app/api/svg?username=a104437ana&theme=kawaii&animate=false" alt="a104437ana contributions" width="1000" />
-                                    <img class="theme-image2" src="https://sakura-garden.vercel.app/api/svg?username=a104437ana&theme=kawaii-dark&animate=false" alt="a104437ana contributions" width="1000" />
-                                </div>
-                                </a>
-                            </div>
-                            <br>
-                            <div class="w3-card-4 w3-white">
-                                <br>
-                                <h2>
-                                    <a href="https://github.com/a104437ana/gitcolors" target="_blank" rel="noopener noreferrer"><img class="dark icon-30" src="assets/icons/GitHub.png" alt="GitHub" /></a>
-                                    <a href="https://github.com/a104437ana/gitcolors" target="_blank" rel="noopener noreferrer">
-                                        <b>gitcolors</b>
-                                    </a>
-                                    <a href="https://github.com/a104437ana/gitcolors/stargazers" target="_blank" rel="noopener noreferrer">
-                                        <img src="https://repo-stars.vercel.app/api/stars-badge?repo=a104437ana%2Fgitcolors" alt="gitcolors stars" />
-                                    </a>
-                                </h2>
-                                <h4><b><a href="https://gitcolors.vercel.app" target="_blank" rel="noopener noreferrer" class="w3-text-pink">gitcolors.vercel.app</a></b></h4>
-                                <h4 data-pt="Um gráfico de contribuições do GitHub, em qualquer cor ou tema, para o seu README">A GitHub contributions graph in any color or theme for your README</h4>
-                                <a href="https://gitcolors.vercel.app" target="_blank" rel="noopener noreferrer">
-                                    <div class="scroll-x">
-                                        <img class="theme-image1" src="https://gitcolors.vercel.app/api/svg?username=a104437ana&color=ff2d95&theme=light&mode=mono&preset=rainbow&animate=false&emptyColor=filled" alt="a104437ana contributions" width="1000" />
-                                        <img class="theme-image2" src="https://gitcolors.vercel.app/api/svg?username=a104437ana&color=ff2d95&theme=dark&mode=mono&preset=rainbow&animate=false&emptyColor=filled" alt="a104437ana contributions" width="1000" />
-                                    </div>
-                                </a>
-                            </div>
-                            <br>
-                            <div class="w3-card-4 w3-white ups">
-                                <br>
-                                <h2>
-                                    <a href="https://github.com/a104437ana/repo-stars" target="_blank" rel="noopener noreferrer"><img class="dark icon-30" src="assets/icons/GitHub.png" alt="GitHub" /></a>
-                                    <a href="https://github.com/a104437ana/repo-stars" target="_blank" rel="noopener noreferrer">
-                                        <b>repo-stars</b>
-                                    </a>
-                                    <a href="https://github.com/a104437ana/repo-stars/stargazers" target="_blank" rel="noopener noreferrer">
-                                        <img src="https://repo-stars.vercel.app/api/stars-badge?repo=a104437ana%2Frepo-stars" alt="repo-stars stars" />
-                                    </a>
-                                </h2>
-                                <h4><b><a href="https://repo-stars.vercel.app" target="_blank" rel="noopener noreferrer" class="w3-text-pink">repo-stars.vercel.app</a></b></h4>
-                                <h4 data-pt="As estrelas do seu repositório do GitHub, para o seu README">Your GitHub repo's stars, for your README</h4>
-                                <a href="https://repo-stars.vercel.app" target="_blank" rel="noopener noreferrer">
-                                    <div class="scroll-x">
-                                        <img class="contrib-img" src="https://repo-stars.vercel.app/api/svg?repo=a104437ana%2Fsakura-garden" alt="a104437ana/sakura-garden stars" width="1000" />
-                                    </div>
-                                </a>
-                                <br>
-                            </div>
-                            <br class="w3-hide-medium">
-                        </div>
-                    </div>
-                    <div id="ghchart">
-                        <h6 class="w3-hide-small"><br></h6>
-                        <h4 data-pt='Cada projeto é resultado de várias contribuições. A imagem abaixo mostra as minhas contribuições no <a href="https://github.com/a104437ana" target="_blank" rel="noopener noreferrer">GitHub</a> ao longo do último ano:'>
-                            Each project is the outcome of multiple contributions. The image below shows my <a href="https://github.com/a104437ana" target="_blank" rel="noopener noreferrer">GitHub</a> contributions over the past year:</h4>
-                        <div class="contributions">
-                            <div class="scroll-x">
-                                <picture data-pt='
-    <img class="sakura1 contrib-img" src="https://a104437ana-github-io.vercel.app/api/contributions-svg?username=a104437ana&theme=light&lang=pt" alt="sakura contributions" />
-    <img class="sakura2 contrib-img" src="https://a104437ana-github-io.vercel.app/api/contributions-svg?username=a104437ana&theme=dark&lang=pt" alt="sakura contributions" style="display:none;" />
-    <img class="contrib-img" src="https://a104437ana-github-io.vercel.app/api/contributions-svg?username=a104437ana&theme=light&lang=en" alt="sakura contributions" style="display:none;" />
-    <img class="contrib-img" src="https://a104437ana-github-io.vercel.app/api/contributions-svg?username=a104437ana&theme=dark&lang=en" alt="sakura contributions" style="display:none;" />
-    '>
-    <img class="sakura1 contrib-img" src="https://a104437ana-github-io.vercel.app/api/contributions-svg?username=a104437ana&theme=light&lang=en" alt="sakura contributions" />
-    <img class="sakura2 contrib-img" src="https://a104437ana-github-io.vercel.app/api/contributions-svg?username=a104437ana&theme=dark&lang=en" alt="sakura contributions" style="display:none;" />
-    <img class="contrib-img" src="https://a104437ana-github-io.vercel.app/api/contributions-svg?username=a104437ana&theme=light&lang=pt" alt="sakura contributions" style="display:none;" />
-    <img class="contrib-img" src="https://a104437ana-github-io.vercel.app/api/contributions-svg?username=a104437ana&theme=dark&lang=pt" alt="sakura contributions" style="display:none;" />
-</picture>
-                            </div>
-                        </div>
-                        <br>
-                    </div>
-                </div>
-            </div>
-        </div>
-        -->
-        <!-- Languages -->
         <div id="languages" class="section section--border-top">
             <div class="section-inner">
                 <div class="w3-container w3-content w3-margin">
@@ -405,7 +280,6 @@
                 </div>
             </div>
         </div>
-        <!-- Hackathons -->
         <div id="hackathons" class="section section--border-top">
             <div class="section-inner">
                 <div class="w3-container w3-content w3-margin">
@@ -439,7 +313,6 @@
                 </div>
             </div>
         </div>
-        <!-- Volunteering -->
         <div id="volunteering" class="section section--border-top">
             <div class="section-inner">
                 <div class="w3-container w3-content w3-margin">
@@ -474,7 +347,6 @@
                 </div>
             </div>
         </div>
-        <!-- CV -->
         <div id="cv" class="section section--border-top section--border-bottom">
             <div class="section-inner">
                 <div class="w3-container w3-content w3-margin">
@@ -515,7 +387,6 @@
                 </div>
             </div>
         </div>
-        <!-- Contact -->
         <div id="contact" class="section">
             <div class="section-inner">
                 <div class="w3-container w3-content w3-margin">
@@ -587,28 +458,12 @@
                             <textarea data-pt="Sua mensagem" id="mensagem" autocomplete="off" spellcheck="false" class="w3-input w3-round form-field form-textarea" name="message" placeholder="Your message" required></textarea>
                             <span id="erro-mensagem" class="field-error"><b data-pt="Por favor, insira a sua mensagem.">Please enter your message.</b></span>
                             <br>
-                            <span data-pt='<button class="w3-button w3-round w3-hover-custom1 outline-box" type="submit">Enviar</button><span id="sending" style="display: none;">&nbsp;&nbsp;Enviando...</span>'>
-                                <button class="w3-button w3-round w3-hover-custom1 outline-box" type="submit">Send</button><span id="sending" style="display: none;">&nbsp;&nbsp;Sending...</span>
-                            </span>
+                            <div class="form-submit-row">
+                                <button class="w3-button w3-round w3-hover-custom1 outline-box" type="submit" id="submit-btn" data-pt="Enviar">Send</button>
+                                <span id="form-spinner" class="form-spinner" style="display: none;" aria-hidden="true"></span>
+                            </div>
+                            <div id="form-status" class="form-status" style="visibility: hidden;"></div>
                         </form>
-                        <div id="popup1">
-                            <div class="w3-margin">
-                                <p data-pt="A sua mensagem foi enviada com sucesso! ✅">Your message has been sent successfully! ✅</p>
-                                <button class="w3-button w3-hover-custom1 w3-round outline-box" onclick="sending.style.display = 'none';popup1.style.display='none'; desbloquearScroll()">Ok</button>
-                            </div>
-                        </div>
-                        <div id="popup2">
-                            <div class="w3-margin">
-                                <p data-pt="⚠️ Ocorreu um problema ao enviar a sua mensagem. Por favor, tente outros métodos de contacto, como o email.">⚠️ There was a problem sending your message. Please try another contact method, such as email.</p>
-                                <button class="w3-button w3-hover-custom1 w3-round outline-box" onclick="sending.style.display = 'none'; popup2.style.display='none'; desbloquearScroll()">Ok</button>
-                            </div>
-                        </div>
-                        <div id="popup3">
-                            <div class="w3-margin">
-                                <p data-pt="❌ Erro de rede.<br>Por favor, tente novamente mais tarde.">❌ Network error. Please try again later.</p>
-                                <button class="w3-button w3-hover-custom1 w3-round outline-box" onclick="sending.style.display = 'none';popup3.style.display='none'; desbloquearScroll()">Ok</button>
-                            </div>
-                        </div>
                         <br>
                         <h3><a href="https://ana.is-a.dev/" target="_blank" class="no-underline"><img src="assets/img/Ana_Sa_Oliveira.png" class="icon-50" alt="Ana Sá Oliveira ícone" rel="noopener noreferrer"><span data-pt=" <b>Portfólio</b> (este website)"> <b>Portfolio</b> (this website)</span></a></h3>
                         <span data-pt="Encontra-o fácil ao pesquisar <b>Ana Sá Oliveira</b>">You can easily find it by Googling <b>Ana Sá Oliveira</b></span>
@@ -626,7 +481,6 @@
                 </div>
             </div>
         </div>
-        <!-- Footer -->
         <footer style="background-color: transparent;">
             <address class="w3-bar" style="display: flex; justify-content: center;">
                 <div class="w3-bar-item">

@@ -14,21 +14,6 @@ function calculateAge(birthDateStr) {
   return age;
 }
 
-function bloquearScroll() {
-  const scrollY = window.scrollY;
-  document.body.style.position = "fixed";
-  document.body.style.top = `-${scrollY}px`;
-  document.body.style.width = "100%";
-  document.body.dataset.scrollY = scrollY;
-}
-
-function desbloquearScroll() {
-  const scrollY = document.body.dataset.scrollY;
-  document.body.style.position = "";
-  document.body.style.top = "";
-  window.scrollTo(0, parseInt(scrollY || "0"));
-}
-
 function copiarTexto(imgElement, texto) {
   navigator.clipboard.writeText(texto).then(() => {
     const originalSrc = "assets/icons/Copy.png";
@@ -47,53 +32,8 @@ function copiarTexto(imgElement, texto) {
   });
 }
 
-function fitScrollGraphs() {
-  document.querySelectorAll(".scroll-x").forEach(wrapper => {
-    const images = Array.from(wrapper.querySelectorAll("img"));
-    if (images.length === 0) return;
-
-    images.forEach(img => {
-      img.style.transform = "";
-      img.style.transformOrigin = "";
-      img.style.marginBottom = "";
-    });
-    wrapper.style.overflowX = "";
-    wrapper.style.overflowY = "";
-    wrapper.style.height = "";
-
-    const visibleImg = images.find(img => getComputedStyle(img).display !== "none");
-    if (!visibleImg) return;
-
-    const containerWidth = wrapper.clientWidth;
-    const naturalWidth = visibleImg.offsetWidth;
-    const naturalHeight = visibleImg.offsetHeight;
-
-    if (containerWidth > 0 && naturalWidth > containerWidth) {
-      const scale = containerWidth / naturalWidth;
-      images.forEach(img => {
-        img.style.transform = `scale(${scale})`;
-        img.style.transformOrigin = "top left";
-      });
-      wrapper.style.height = `${naturalHeight * scale}px`;
-      wrapper.style.overflowX = "hidden";
-      wrapper.style.overflowY = "hidden";
-    }
-  });
-}
-
-function refreshGraphFit() {
-  document.querySelectorAll(".scroll-x img").forEach(img => {
-    if (!img.dataset.fitListenerAttached) {
-      img.dataset.fitListenerAttached = "true";
-      img.addEventListener("load", refreshGraphFit);
-    }
-  });
-  fitScrollGraphs();
-}
-
 document.addEventListener("DOMContentLoaded", () => {
-  const age = calculateAge("2004-01-05");
-  document.getElementById("years").textContent = age;
+  document.getElementById("years").textContent = calculateAge("2004-01-05");
 
   const meuForm = document.getElementById("meuForm");
   meuForm.addEventListener("submit", function(event) {
@@ -135,14 +75,15 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const sendingText = document.getElementById("sending");
-    sendingText.style.display = "inline";
+    const submitBtn = document.getElementById("submit-btn");
+    const spinner = document.getElementById("form-spinner");
+    const formStatus = document.getElementById("form-status");
     const form = event.target;
     const formData = new FormData(form);
 
-    const popup1 = document.getElementById("popup1");
-    const popup2 = document.getElementById("popup2");
-    const popup3 = document.getElementById("popup3");
+    submitBtn.disabled = true;
+    spinner.style.display = "inline-block";
+    formStatus.style.visibility = "hidden";
 
     fetch(form.action, {
       method: form.method,
@@ -150,25 +91,34 @@ document.addEventListener("DOMContentLoaded", () => {
       headers: { Accept: "application/json" }
     })
       .then(response => {
+        spinner.style.display = "none";
+        submitBtn.disabled = false;
         if (response.ok) {
-          popup1.style.display = "flex";
+          formStatus.textContent = currentLang === "pt"
+            ? "✅ Mensagem enviada com sucesso!"
+            : "✅ Message sent successfully!";
+          formStatus.className = "form-status form-status--success";
           form.reset();
-          bloquearScroll();
         } else {
-          popup2.style.display = "flex";
-          bloquearScroll();
+          formStatus.textContent = currentLang === "pt"
+            ? "⚠️ Ocorreu um problema. Por favor, tente outro método de contacto."
+            : "⚠️ Something went wrong. Please try another contact method.";
+          formStatus.className = "form-status form-status--error";
         }
+        formStatus.style.visibility = "visible";
       })
       .catch(() => {
-        popup3.style.display = "flex";
-        bloquearScroll();
+        spinner.style.display = "none";
+        submitBtn.disabled = false;
+        formStatus.textContent = currentLang === "pt"
+          ? "❌ Erro de rede. Por favor, tente novamente mais tarde."
+          : "❌ Network error. Please try again later.";
+        formStatus.className = "form-status form-status--error";
+        formStatus.style.visibility = "visible";
       });
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
-
-  refreshGraphFit();
-  window.addEventListener("resize", refreshGraphFit);
 
   const imagens = Array.from(document.querySelectorAll("img.important"));
   const promessas = imagens.map(img => {
