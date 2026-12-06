@@ -35,6 +35,15 @@ function copiarTexto(imgElement, texto) {
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("years").textContent = calculateAge("2004-01-05");
 
+  fetch("https://repo-stars.vercel.app/api/stars?repo=a104437ana/sakura-garden")
+    .then(r => r.json())
+    .then(data => {
+      if (typeof data.stars === "number") {
+        document.getElementById("sakura-stars").textContent = data.stars;
+      }
+    })
+    .catch(() => {});
+
   const meuForm = document.getElementById("meuForm");
   meuForm.addEventListener("submit", function(event) {
     event.preventDefault();
