@@ -56,16 +56,6 @@ body {
   border-bottom: 2px solid rgba(0, 0, 0, 0.18);
 }
 
-.section--gradient {
-  background: radial-gradient(circle at center bottom, white, white, white, #ffacc7);
-}
-
-.btn-back {
-  background-color: #ffb2b2;
-  white-space: normal;
-  text-align: center;
-}
-
 .section-inner {
   flex: 1;
   display: flex;
@@ -85,37 +75,6 @@ body {
 
 .loader-icon {
   width: 40px;
-}
-
-.fab {
-  position: fixed;
-  right: 20px;
-  padding: 10px 14px;
-  border-radius: 50%;
-  font-size: 24px;
-  color: #000;
-  cursor: pointer;
-  z-index: 9999;
-}
-
-.fab--theme {
-  bottom: 90px;
-}
-
-.fab--lang {
-  bottom: 20px;
-}
-
-.fab--shadow {
-  border: none;
-  background-color: #e91e63;
-  box-shadow: 5px 6px 6px rgba(0, 0, 0, 0.2);
-}
-
-.lang-icon {
-  height: 1.3em;
-  width: 1.3em;
-  vertical-align: top;
 }
 
 .hero-flex {
@@ -420,25 +379,9 @@ button,
 }
 
 @media (hover: hover) and (pointer: fine) {
-  button:not(.fab):not(.lang-btn):not(.w3-hover-custom1):hover,
+  button:not(.lang-btn):not(.w3-hover-custom1):hover,
   .w3-button:not(.w3-hover-custom1):hover {
     transform: translateY(-3px) scale(1.1);
-  }
-}
-
-@media (max-width: 360px) {
-  .fab {
-    padding: 8px 10px;
-    font-size: 20px;
-    right: 12px;
-  }
-
-  .fab--theme {
-    bottom: 74px;
-  }
-
-  .fab--lang {
-    bottom: 12px;
   }
 }
 
