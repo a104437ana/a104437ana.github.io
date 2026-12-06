@@ -12,6 +12,10 @@ function setLanguage(lang) {
     el.style.visibility = "visible";
   });
 
+  document.querySelectorAll("[data-pt-href]").forEach(el => {
+    el.href = lang === "pt" ? el.dataset.ptHref : el.dataset.enHref;
+  });
+
   document.querySelectorAll(".lang-btn").forEach(button => {
     button.textContent = lang.toUpperCase();
     button.dataset.lang = lang;
