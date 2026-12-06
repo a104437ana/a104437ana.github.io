@@ -1,4 +1,4 @@
-let currentLang = "en";
+let currentLang = localStorage.getItem("lang") || "en";
 
 function setLanguage(lang) {
   document.querySelectorAll("[data-pt]").forEach(el => {
@@ -11,22 +11,31 @@ function setLanguage(lang) {
       if (!el.dataset.en) el.dataset.en = el.innerHTML;
       el.innerHTML = lang === "pt" ? el.dataset.pt : el.dataset.en;
     }
+
     el.style.visibility = "visible";
   });
+
+  // Atualiza ambos os botões
+  document.querySelectorAll(".lang-btn").forEach(button => {
+    button.textContent = lang.toUpperCase();
+    button.dataset.lang = lang;
+  });
+
   document.documentElement.lang = lang;
   currentLang = lang;
   localStorage.setItem("lang", lang);
+
   refreshGraphFit();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   setLanguage(currentLang);
 
-  const langToggleBtn = document.getElementById("lang-toggle-btn");
-  langToggleBtn.addEventListener("click", () => {
-    const newLang = currentLang === "en" ? "pt" : "en";
-    setLanguage(newLang);
-    langToggleBtn.textContent = newLang.toUpperCase();
+  document.querySelectorAll(".lang-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      const newLang = currentLang === "en" ? "pt" : "en";
+      setLanguage(newLang);
+    });
   });
 });
 
