@@ -13,6 +13,13 @@
         <meta property="og:type" content="website">
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script>
+            (function () {
+                var stored = localStorage.getItem("theme");
+                var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+                document.documentElement.setAttribute("data-theme", theme);
+            })();
+        </script>
         <link rel="stylesheet" href="/assets/css/style.css" />
         <link rel="icon" sizes="16x16" href="/assets/icons/favicon.ico" type="image/x-icon">
         <link rel="icon" sizes="32x32" href="/assets/icons/favicon.ico" type="image/x-icon">
@@ -56,6 +63,10 @@
         </div>
         <div id="home" class="section section--home">
             <div class="hero-lang-toggle">
+                <button class="theme-toggle-btn" id="theme-toggle-btn" type="button" aria-label="Toggle dark mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
                 <button class="lang-btn" id="lang-toggle-btn" data-lang="en" type="button">EN</button>
             </div>
             <div class="hero-flex">
@@ -72,6 +83,10 @@
                         <p data-pt='<a href="https://github.com/a104437ana" target="_blank">GitHub</a> · <a href="https://www.linkedin.com/in/ana-sá-oliveira/pt" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="assets/cv/pt/Ana_Sa_Oliveira_CV.pdf" target="_blank">CV</a>'>
                             <a href="https://github.com/a104437ana" target="_blank">GitHub</a> · <a href="https://www.linkedin.com/in/ana-sá-oliveira/en" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="assets/cv/en/Ana_Sa_Oliveira_CV.pdf" target="_blank">CV</a>
                         </p>                    </div><div class="hero-lang-toggle hero-lang-toggle--mobile">
+    <button class="theme-toggle-btn" id="theme-toggle-mobile" type="button" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    </button>
     <button class="lang-btn" id="lang-toggle-mobile" data-lang="en" type="button">EN</button>
 </div>
                 </div>
@@ -254,7 +269,7 @@
                 <div class="w3-row">
                     <div class="w3-col col-auto">
                         <a href="https://sakura-garden.vercel.app" target="_blank" rel="noopener noreferrer">
-                            <img src="assets/icons/cherry_blossom.png" class="logo-110 logo-110--bordered" alt="Sakura Garden" />
+                            <img src="assets/icons/cherry_blossom.png" class="logo-110 logo-110--bordered logo-110--bg-white" alt="Sakura Garden" />
                         </a>
                     </div>
                     <div class="w3-rest">
@@ -278,7 +293,7 @@
                 <div class="w3-row">
                     <div class="w3-col col-auto">
                         <a href="https://www.keep.pt/en/" data-pt-href="https://www.keep.pt/" data-en-href="https://www.keep.pt/en/" target="_blank" rel="noopener noreferrer">
-                            <img src="assets/icons/keep-solutions.png" class="logo-110 logo-110--bordered" alt="KEEP SOLUTIONS" />
+                            <img src="assets/icons/keep-solutions.png" class="logo-110 logo-110--bordered logo-110--bg-white" alt="KEEP SOLUTIONS" />
                         </a>
                     </div>
                     <div class="w3-rest">
@@ -320,7 +335,7 @@
                 <div class="w3-row">
                     <div class="w3-col col-auto">
                         <a href="https://2025.bugsbyte.org/" target="_blank" rel="noopener noreferrer">
-                            <img src="assets/icons/bugsbyte.jpeg" class="logo-110 logo-110--bg-black" alt="Hackathon BugsByte" style="border: 1px solid white;">
+                            <img src="assets/icons/bugsbyte.jpeg" class="logo-110 logo-110--bg-black" alt="Hackathon BugsByte">
                         </a>
                     </div>
                     <div class="w3-rest">
@@ -432,7 +447,7 @@
                     <div class="w3-row">
                         <div class="w3-col col-auto">
                             <a href="https://2025.bugsbyte.org/" target="_blank" rel="noopener noreferrer">
-                                <img src="assets/icons/bugsbyte.jpeg" class="logo-110 logo-110--bg-black" alt="Hackathon BugsByte" style="border: 1px solid white;">
+                                <img src="assets/icons/bugsbyte.jpeg" class="logo-110 logo-110--bg-black" alt="Hackathon BugsByte">
                             </a>
                         </div>
                         <div class="w3-rest">
@@ -524,7 +539,7 @@
                         <br>
                         <br>
                         -->
-                        <h3><a href="https://github.com/a104437ana" target="_blank" class="no-underline"><img class="icon-50" src="assets/icons/GitHub.png" alt="GitHub ícone" rel="noopener noreferrer"><b> GitHub</b></a></h3>
+                        <h3><a href="https://github.com/a104437ana" target="_blank" class="no-underline"><svg class="icon-50" viewBox="0 0 16 16" fill="currentColor" role="img" aria-label="GitHub ícone"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg><b> GitHub</b></a></h3>
                         <div class="w3-container w3-margin-top w3-margin-bottom w3-round outline-box">
                             <div class="w3-margin">
                                 <img class="w3-right w3-margin-left icon-copy" src="assets/icons/Copy.png" alt="Copy ícone" onclick="copiarTexto(this,'github.com/a104437ana')">
