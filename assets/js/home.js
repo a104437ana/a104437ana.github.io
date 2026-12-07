@@ -35,6 +35,15 @@ function copiarTexto(imgElement, texto) {
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("years").textContent = calculateAge("2004-01-05");
 
+  document.querySelectorAll(".theme-toggle-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    });
+  });
+
   fetch("https://repo-stars.vercel.app/api/stars?repo=a104437ana/sakura-garden")
     .then(r => r.json())
     .then(data => {
