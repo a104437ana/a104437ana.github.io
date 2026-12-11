@@ -332,7 +332,7 @@ body {
 }
 
 .logo-110--bordered {
-  box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.55), 0 4px 14px var(--shadow) !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 4px 14px var(--shadow) !important;
 }
 
 .flag-icon {
