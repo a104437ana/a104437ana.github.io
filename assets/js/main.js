@@ -17,7 +17,7 @@ function setLanguage(lang) {
   });
 
   document.querySelectorAll(".lang-btn").forEach(button => {
-    button.textContent = lang.toUpperCase();
+    button.textContent = lang === "en" ? "PT" : "EN";
     button.dataset.lang = lang;
   });
 
