@@ -10,7 +10,7 @@
   --shadow: rgba(0, 0, 0, 0.1);
   --photo-bg: #e8e8e8;
   --success: #1a7a1a;
-  --error: #cc0000;
+  --error: #e91e63;
   --icon-filter: none;
   color-scheme: light;
 }
@@ -21,11 +21,11 @@
   --text: #ededee;
   --border: rgba(255, 255, 255, 0.14);
   --border-strong: rgba(255, 255, 255, 0.4);
-  --accent: #ff5c93;
+  --accent: #e91e63;
   --shadow: rgba(0, 0, 0, 0.55);
   --photo-bg: #2a2a2e;
   --success: #52c45e;
-  --error: #ff6b6b;
+  --error: #e91e63;
   --icon-filter: invert(1);
   color-scheme: dark;
 }
@@ -301,15 +301,26 @@ body {
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
+#home .hero-polaroid {
+  background-color: #ffffff;
+  border-color: #000000;
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.15);
+}
+
+#home .photo-backdrop {
+  background-color: #daadb8;
+  border-color: #c498a4;
+}
+
 [data-theme="dark"] #home .hero-polaroid {
-  background-color: #d8d8d8;
-  border-color: #555555;
-  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.5);
+  background-color: #f0ebe2;
+  border-color: #c8c0b0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), 0 24px 48px -8px rgba(0, 0, 0, 0.75);
 }
 
 [data-theme="dark"] #home .photo-backdrop {
-  background-color: #888888;
-  border-color: #555555;
+  background-color: #c4959f;
+  border-color: #a87880;
 }
 
 @media (max-width: 480px) {
