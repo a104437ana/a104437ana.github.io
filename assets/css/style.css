@@ -301,6 +301,16 @@ body {
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
+[data-theme="dark"] .hero-polaroid {
+  background-color: #e2e2e2;
+  border-color: #c8c8c8;
+}
+
+[data-theme="dark"] .photo-backdrop {
+  background-color: #787878;
+  border-color: #c8c8c8;
+}
+
 
 @media (max-width: 480px) {
   .profile-img--mobile {
