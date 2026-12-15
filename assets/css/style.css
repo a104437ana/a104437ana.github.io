@@ -301,27 +301,6 @@ body {
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-#home .hero-polaroid {
-  background-color: #ffffff;
-  border-color: #000000;
-  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.15);
-}
-
-#home .photo-backdrop {
-  background-color: #daadb8;
-  border-color: #c498a4;
-}
-
-[data-theme="dark"] #home .hero-polaroid {
-  background-color: #f0ebe2;
-  border-color: #c8c0b0;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), 0 24px 48px -8px rgba(0, 0, 0, 0.75);
-}
-
-[data-theme="dark"] #home .photo-backdrop {
-  background-color: #c4959f;
-  border-color: #a87880;
-}
 
 @media (max-width: 480px) {
   .profile-img--mobile {
