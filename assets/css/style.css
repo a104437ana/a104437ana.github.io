@@ -119,6 +119,7 @@ body {
   flex: 1;
   display: flex;
   justify-content: center;
+  padding-top: 36px;
   padding-bottom: 105px;
   align-items: center;
 }
@@ -203,7 +204,7 @@ body {
   }
 }
 
-.hero-mobile .hero-polaroid {
+.hero-mobile .polaroid-wrap {
   margin-bottom: 28px;
 }
 
@@ -244,6 +245,10 @@ body {
   .hero-name-inline {
     font-size: 48px;
   }
+
+  .hero-flex {
+    padding-top: 48px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -262,7 +267,7 @@ body {
   gap: 56px;
 }
 
-.hero-row .hero-polaroid {
+.hero-row .polaroid-wrap {
   flex-shrink: 0;
 }
 
@@ -285,20 +290,33 @@ body {
   max-width: 92vw;
 }
 
+.polaroid-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.polaroid-clip {
+  position: absolute;
+  top: -26px;
+  left: calc(10% - 9px);
+  pointer-events: none;
+  z-index: 1;
+}
+
 .hero-polaroid {
   display: inline-block;
   background-color: var(--bg-elevated);
   padding: 15px 15px 47px;
   border: 1px solid var(--border-strong);
-  box-shadow: 0 20px 40px -12px var(--shadow);
+  box-shadow: 0 20px 40px -12px var(--shadow), inset 0 2px 6px rgba(0,0,0,0.08);
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .photo-backdrop {
   display: inline-block;
-  background-color: var(--photo-bg);
+  background: radial-gradient(ellipse at 50% 42%, #ffffff 0%, #f8f8f8 40%, #e8e8e8 75%, #d8d8d8 100%);
   border: 1px solid var(--border-strong);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  transition: border-color 0.25s ease;
 }
 
 [data-theme="dark"] .hero-polaroid {
@@ -307,7 +325,7 @@ body {
 }
 
 [data-theme="dark"] .photo-backdrop {
-  background-color: #787878;
+  background: radial-gradient(ellipse at 50% 42%, #929292 0%, #828282 40%, #6e6e6e 75%, #5c5c5c 100%);
   border-color: #c8c8c8;
 }
 
@@ -321,7 +339,7 @@ body {
     padding: 14px 14px 32px;
   }
 
-  .hero-mobile .hero-polaroid {
+  .hero-mobile .polaroid-wrap {
     margin-bottom: 32px;
   }
 }
@@ -520,7 +538,7 @@ button,
   }
 
   #home .hero-mobile {
-    padding-top: 38px;
+    padding-top: 0;
   }
 }
 
