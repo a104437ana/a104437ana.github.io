@@ -315,7 +315,7 @@ body {
 
 .polaroid-flip-scene.is-flipped .polaroid-face--front .polaroid-clip {
   opacity: 0;
-  transition: opacity 0s linear 0.35s;
+  transition: none;
 }
 
 .polaroid-flip-scene {
