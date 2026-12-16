@@ -140,8 +140,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll('.polaroid-clip').forEach(clip => {
     clip.addEventListener('click', () => {
-      const scene = clip.closest('.polaroid-wrap').querySelector('.polaroid-flip-scene');
+      const wrap = clip.closest('.polaroid-wrap');
+      const scene = wrap.querySelector('.polaroid-flip-scene');
+      const wasFlipped = scene.classList.contains('is-flipped');
       scene.classList.toggle('is-flipped');
+
+      if (wasFlipped) {
+        const flipper = scene.querySelector('.polaroid-flipper');
+        flipper.addEventListener('transitionend', () => {
+          clip.style.display = 'none';
+          clip.offsetHeight;
+          clip.style.display = '';
+        }, { once: true });
+      }
     });
   });
 
