@@ -310,11 +310,8 @@ body {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .polaroid-clip {
+  .polaroid-clip--back {
     display: none;
-  }
-  .polaroid-flip-scene {
-    cursor: pointer;
   }
 }
 
