@@ -138,6 +138,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  document.querySelectorAll('.polaroid-clip').forEach(clip => {
+    clip.addEventListener('click', () => {
+      const scene = clip.closest('.polaroid-wrap').querySelector('.polaroid-flip-scene');
+      scene.classList.toggle('is-flipped');
+    });
+  });
+
   const imagens = Array.from(document.querySelectorAll("img.important"));
   const promessas = imagens.map(img => {
     if (img.complete && img.naturalHeight !== 0) return Promise.resolve();
