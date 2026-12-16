@@ -138,24 +138,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  function updateClipOrigins() {
-    document.querySelectorAll('.polaroid-clip').forEach(clip => {
-      const flipper = clip.closest('.polaroid-wrap').querySelector('.polaroid-flipper');
-      const clipRect = clip.getBoundingClientRect();
-      const flipperRect = flipper.getBoundingClientRect();
-      const originX = (flipperRect.left + flipperRect.width / 2) - clipRect.left;
-      const originY = (flipperRect.top + flipperRect.height / 2) - clipRect.top;
-      clip.style.transformOrigin = `${originX}px ${originY}px`;
-    });
-  }
-
   document.querySelectorAll('.polaroid-clip').forEach(clip => {
     clip.addEventListener('click', () => {
-      clip.closest('.polaroid-wrap').classList.toggle('is-flipped');
+      const scene = clip.closest('.polaroid-flip-scene');
+      scene.classList.toggle('is-flipped');
     });
   });
-
-  window.addEventListener('resize', updateClipOrigins);
 
   const imagens = Array.from(document.querySelectorAll("img.important"));
   const promessas = imagens.map(img => {
@@ -172,7 +160,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const loader = document.getElementById("loader");
         loader.style.opacity = 0;
         setTimeout(() => (loader.style.display = "none"), 600);
-        updateClipOrigins();
       });
     });
   });

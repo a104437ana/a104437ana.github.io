@@ -302,15 +302,11 @@ body {
   pointer-events: all;
   cursor: pointer;
   z-index: 2;
-  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1),
-              opacity 0s linear 0.35s;
 }
 
-.polaroid-wrap.is-flipped .polaroid-clip {
-  transform: rotateY(180deg);
-  opacity: 0;
-  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1),
-              opacity 0s linear 0.35s;
+.polaroid-clip--back {
+  left: auto;
+  right: calc(10% - 9px);
 }
 
 .polaroid-flip-scene {
@@ -326,7 +322,7 @@ body {
   overflow: visible;
 }
 
-.polaroid-wrap.is-flipped .polaroid-flipper {
+.polaroid-flip-scene.is-flipped .polaroid-flipper {
   transform: rotateY(180deg);
 }
 
