@@ -309,6 +309,15 @@ body {
   right: calc(10% - 9px);
 }
 
+.polaroid-face--front .polaroid-clip {
+  transition: opacity 0s linear 0.35s;
+}
+
+.polaroid-flip-scene.is-flipped .polaroid-face--front .polaroid-clip {
+  opacity: 0;
+  transition: opacity 0s linear 0.35s;
+}
+
 .polaroid-flip-scene {
   display: inline-block;
   perspective: 1200px;
