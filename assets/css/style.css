@@ -309,13 +309,13 @@ body {
   right: calc(10% - 9px);
 }
 
-.polaroid-face--front .polaroid-clip {
-  transition: opacity 0s linear 0.35s;
-}
-
-.polaroid-flip-scene.is-flipped .polaroid-face--front .polaroid-clip {
-  opacity: 0;
-  transition: none;
+@media (hover: hover) and (pointer: fine) {
+  .polaroid-clip {
+    display: none;
+  }
+  .polaroid-flip-scene {
+    cursor: pointer;
+  }
 }
 
 .polaroid-flip-scene {
