@@ -304,17 +304,6 @@ body {
   z-index: 2;
 }
 
-.polaroid-clip--back {
-  left: auto;
-  right: calc(10% - 9px);
-}
-
-@media (pointer: fine) {
-  .polaroid-clip--back {
-    display: none;
-  }
-}
-
 
 .polaroid-flip-scene {
   display: inline-block;
@@ -329,7 +318,7 @@ body {
   overflow: visible;
 }
 
-.polaroid-flip-scene.is-flipped .polaroid-flipper {
+.polaroid-wrap.is-flipped .polaroid-flipper {
   transform: rotateY(180deg);
 }
 

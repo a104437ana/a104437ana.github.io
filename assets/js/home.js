@@ -140,7 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll('.polaroid-clip').forEach(clip => {
     clip.addEventListener('click', () => {
-      clip.closest('.polaroid-flip-scene').classList.toggle('is-flipped');
+      clip.closest('.polaroid-wrap').classList.toggle('is-flipped');
     });
   });
 
