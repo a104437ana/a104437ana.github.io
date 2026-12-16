@@ -302,6 +302,8 @@ body {
   pointer-events: all;
   cursor: pointer;
   z-index: 2;
+  -webkit-transform: translateZ(1px);
+  transform: translateZ(1px);
 }
 
 .polaroid-flip-scene {
@@ -314,6 +316,7 @@ body {
   display: inline-block;
   transform-style: preserve-3d;
   transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+  overflow: visible;
 }
 
 .polaroid-flip-scene.is-flipped .polaroid-flipper {
@@ -324,6 +327,7 @@ body {
   position: relative;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  overflow: visible;
 }
 
 .polaroid-face--back {
