@@ -297,14 +297,15 @@ body {
 
 .polaroid-clip {
   position: absolute;
-  top: 2px;
+  top: -26px;
   left: calc(10% - 9px);
+  right: auto;
   pointer-events: all;
   cursor: pointer;
-  z-index: 2;
+  z-index: 10;
 }
 
-.polaroid-clip--back {
+.polaroid-wrap.clip-flipped .polaroid-clip {
   left: auto;
   right: calc(10% - 9px);
 }

@@ -139,8 +139,14 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("year").textContent = new Date().getFullYear();
 
   document.querySelectorAll('.polaroid-clip').forEach(clip => {
+    let flipTimeout = null;
     clip.addEventListener('click', () => {
-      clip.closest('.polaroid-wrap').classList.toggle('is-flipped');
+      const wrap = clip.closest('.polaroid-wrap');
+      wrap.classList.toggle('is-flipped');
+      clearTimeout(flipTimeout);
+      flipTimeout = setTimeout(() => {
+        wrap.classList.toggle('clip-flipped');
+      }, 350);
     });
   });
 
