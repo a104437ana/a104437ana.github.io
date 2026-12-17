@@ -298,10 +298,16 @@ body {
 .polaroid-clip {
   position: absolute;
   top: -26px;
-  left: calc(10% - 9px);
+  left: auto;
+  right: calc(10% - 9px);
   pointer-events: all;
   cursor: pointer;
   z-index: 2;
+}
+
+.polaroid-clip--back {
+  right: auto;
+  left: calc(10% - 9px);
 }
 
 
