@@ -295,6 +295,14 @@ body {
   display: inline-block;
 }
 
+.polaroid-clip {
+  position: absolute;
+  top: -26px;
+  left: calc(10% - 9px);
+  pointer-events: none;
+  z-index: 10;
+}
+
 
 .hero-polaroid {
   display: inline-block;
