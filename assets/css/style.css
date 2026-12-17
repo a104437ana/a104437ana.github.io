@@ -297,7 +297,7 @@ body {
 
 .polaroid-clip {
   position: absolute;
-  top: -26px;
+  top: 2px;
   left: calc(10% - 9px);
   pointer-events: all;
   cursor: pointer;
