@@ -138,26 +138,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  document.querySelectorAll('.polaroid-clip').forEach(clip => {
-    let busy = false;
-    clip.addEventListener('click', () => {
-      if (busy) return;
-      busy = true;
-      const wrap = clip.closest('.polaroid-wrap');
-      wrap.classList.toggle('is-flipped');
-      clip.style.transform = 'scaleX(0)';
-      setTimeout(() => {
-        clip.style.transition = 'none';
-        wrap.classList.toggle('clip-flipped');
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          clip.style.transition = '';
-          clip.style.transform = '';
-          busy = false;
-        }));
-      }, 350);
-    });
-  });
-
   const imagens = Array.from(document.querySelectorAll("img.important"));
   const promessas = imagens.map(img => {
     if (img.complete && img.naturalHeight !== 0) return Promise.resolve();
