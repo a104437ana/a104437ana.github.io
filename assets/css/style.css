@@ -149,7 +149,7 @@ body {
   right: calc((100% - min(980px, 92%)) / 2);
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   z-index: 5;
 }
 
@@ -162,6 +162,32 @@ body {
   transform: translateY(-1px);
   border-top: 2px solid var(--border);
   transition: border-color 0.25s ease;
+}
+
+.hero-logo {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 16px;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 6px 16px;
+}
+
+.hero-logo::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .hero-lang-toggle {
@@ -252,12 +278,26 @@ body {
   color: var(--text);
 }
 
+.hero-headline {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-mobile .hero-headline {
+  align-items: center;
+}
+
 .hero-name-inline {
-  display: inline-block;
   font-size: clamp(30px, 9vw, 75px);
   line-height: 1.2;
   margin: 12px 0;
   white-space: nowrap;
+}
+
+@media (max-width: 1200px) {
+  .hero-name-inline {
+    font-size: clamp(30px, 7vw, 56px);
+  }
 }
 
 .hero-role-inline {
@@ -267,7 +307,7 @@ body {
 .hero-intro {
   font-size: 24px;
   line-height: 1.6;
-  margin: 16px 0;
+  margin: 16px auto;
   max-width: 480px;
 }
 
