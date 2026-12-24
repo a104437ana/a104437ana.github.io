@@ -406,14 +406,14 @@ body {
   display: inline-block;
   overflow: hidden;
   border-radius: 16px;
-  box-shadow: 0 0 0 1.5px #c2185b, 0 4px 14px var(--shadow);
-  background: radial-gradient(ellipse at 50% 42%, #fdf2f6 0%, #fbe4ec 40%, #f6d2e0 75%, #f0bed3 100%);
+  box-shadow: 0 0 0 2.5px rgba(0, 0, 0, 0.5), 0 4px 14px var(--shadow);
+  background: transparent;
   transition: background 0.25s ease, box-shadow 0.25s ease;
 }
 
 [data-theme="dark"] .photo-backdrop {
-  box-shadow: 0 0 0 1.5px #ff6fa8, 0 4px 14px var(--shadow);
-  background: radial-gradient(ellipse at 50% 42%, #4a2c3d 0%, #3a2230 40%, #2a1a22 75%, #1d1518 100%);
+  box-shadow: 0 0 0 2.5px var(--border-strong), 0 4px 14px var(--shadow);
+  background: transparent;
 }
 
 
