@@ -81,6 +81,16 @@ body {
   position: relative;
 }
 
+.section--home::before {
+  content: "";
+  position: absolute;
+  top: 36px;
+  left: calc((100% - min(980px, 92%)) / 2);
+  right: calc((100% - min(980px, 92%)) / 2);
+  border-top: 2px solid var(--border);
+  transition: border-color 0.25s ease;
+}
+
 .section--border-top,
 .section--border-bottom {
   position: relative;
@@ -142,54 +152,6 @@ body {
   padding-right: 24px;
 }
 
-.hero-topbar {
-  position: absolute;
-  top: 20px;
-  left: calc((100% - min(980px, 92%)) / 2);
-  right: calc((100% - min(980px, 92%)) / 2);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  z-index: 5;
-}
-
-.hero-topbar::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-1px);
-  border-top: 2px solid var(--border);
-  transition: border-color 0.25s ease;
-}
-
-.hero-logo {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-size: 16px;
-  color: var(--text);
-  text-decoration: none;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  padding: 6px 16px;
-}
-
-.hero-logo::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
 .hero-lang-toggle {
   position: relative;
   z-index: 1;
@@ -201,6 +163,22 @@ body {
 
 .hero-lang-toggle--mobile {
   display: none;
+}
+
+.floating-controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 50;
+}
+
+@media (max-width: 1200px) {
+  .floating-controls {
+    display: none;
+  }
 }
 
 .lang-btn,
@@ -335,6 +313,10 @@ body {
     min-height: 100svh;
   }
 
+  .section--home::before {
+    display: none;
+  }
+
   .hero-desktop {
     display: none;
   }
@@ -345,10 +327,6 @@ body {
 
   .hero-flex {
     padding-top: 48px;
-  }
-
-  .hero-topbar {
-    display: none;
   }
 
   .hero-lang-toggle--mobile {
@@ -405,10 +383,14 @@ body {
 .photo-backdrop {
   display: inline-block;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 50%;
   box-shadow: 0 0 0 1px var(--border-strong), 0 4px 14px var(--shadow);
-  background: var(--bg-elevated);
+  background: var(--bg);
   transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+[data-theme="dark"] .photo-backdrop {
+  box-shadow: 0 0 0 2px var(--border-strong), 0 4px 14px var(--shadow);
 }
 
 
@@ -619,4 +601,5 @@ button,
     padding-top: 0;
   }
 }
+
 
