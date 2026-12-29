@@ -87,7 +87,7 @@ body {
   top: 36px;
   left: calc((100% - min(980px, 92%)) / 2);
   right: calc((100% - min(980px, 92%)) / 2);
-  border-top: 2px solid var(--border);
+  border-top: 1px solid var(--border-strong);
   transition: border-color 0.25s ease;
 }
 
@@ -103,7 +103,7 @@ body {
   left: 50%;
   width: min(980px, 92%);
   transform: translateX(-50%);
-  border-top: 2px solid var(--border);
+  border-top: 1px solid var(--border-strong);
   transition: border-color 0.25s ease;
 }
 
