@@ -1,7 +1,7 @@
 @import url("w3.css");
 
 :root {
-  --bg: #fafafa;
+  --bg: #f5f6fb;
   --bg-elevated: #ffffff;
   --text: #1a1a1a;
   --border: rgba(0, 0, 0, 0.18);
@@ -16,8 +16,8 @@
 }
 
 [data-theme="dark"] {
-  --bg: #121214;
-  --bg-elevated: #1d1d20;
+  --bg: #0d0e14;
+  --bg-elevated: #1b1e27;
   --text: #ededee;
   --border: rgba(255, 255, 255, 0.14);
   --border-strong: rgba(255, 255, 255, 0.4);
@@ -41,6 +41,10 @@ html {
 
 .section-title-color {
   color: var(--accent);
+}
+
+.w3-text-pink {
+  color: var(--accent) !important;
 }
 
 [data-pt] {
