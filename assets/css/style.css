@@ -37,6 +37,7 @@
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  scroll-padding-top: 36px;
 }
 
 .section-title-color {
@@ -170,7 +171,7 @@ body {
 }
 
 .floating-controls {
-  position: absolute;
+  position: fixed;
   top: 20px;
   right: 20px;
   display: flex;
