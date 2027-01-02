@@ -172,8 +172,11 @@ footer {
 .mascot-bubble {
   position: absolute;
   bottom: calc(100% + 10px);
+  top: auto;
   left: 50%;
+  right: auto;
   transform: translateX(-50%) scale(0.85);
+  transform-origin: bottom center;
   background: var(--bg-elevated);
   border: 1px solid var(--border-strong);
   border-radius: 10px;
@@ -200,9 +203,23 @@ footer {
   transform: translateX(-50%) scale(1);
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1700px) {
   #contact .section-inner {
-    padding-bottom: 60px;
+    padding-bottom: 70px;
+  }
+
+  .hero-mascot {
+    left: 50%;
+  }
+
+  .mascot-bubble {
+    bottom: calc(100% + 10px);
+    max-width: 240px;
+    transform: translateX(calc(-50% - 30px)) scale(0.85);
+  }
+
+  .mascot-bubble.visible {
+    transform: translateX(calc(-50% - 30px)) scale(1);
   }
 }
 

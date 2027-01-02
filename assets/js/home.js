@@ -67,6 +67,21 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         mascotBubble.innerHTML = mascotFinal[currentLang] || mascotFinal.en;
       }
+      mascotBubble.style.top = "";
+      mascotBubble.style.bottom = "";
+      mascotBubble.style.maxWidth = "";
+      const lastContactEl = [...document.querySelectorAll("#contact p, #contact a")].pop();
+      if (lastContactEl) {
+        const br = mascotBubble.getBoundingClientRect();
+        const lr = lastContactEl.getBoundingClientRect();
+        const overlaps = !(br.right <= lr.left || br.left >= lr.right || br.bottom <= lr.top || br.top >= lr.bottom);
+        if (overlaps) {
+          mascotBubble.style.maxWidth = "280px";
+          const mascotRect = mascot.getBoundingClientRect();
+          mascotBubble.style.bottom = "auto";
+          mascotBubble.style.top = (lr.bottom + 12 - mascotRect.top) + "px";
+        }
+      }
     };
 
     document.querySelectorAll(".lang-btn").forEach(btn => {
