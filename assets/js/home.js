@@ -44,6 +44,66 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  const mascot = document.getElementById("mascot-trigger");
+  const mascotBubble = document.getElementById("mascot-bubble");
+  if (mascot && mascotBubble) {
+    const mascotIntro = { en: "Hi, I'm Bob!", pt: "Olá, eu sou o Bob!" };
+    const mascotOnce = {
+      en: ["I'm not an LLM, but I do hallucinate sometimes.", "Technically, I'm an octopus.", "I live at the end of Ana's site, as you can see.", "Even Ana isn't sure why I'm here.", "I like to think I have a purpose.", "I just haven't found it yet.", "Maybe this site needed a bit of life.", "Maybe that's my purpose.", "Okay, enough about me."],
+      pt: ["Não sou um LLM, mas às vezes também alucino.", "Tecnicamente, sou um polvo.", "Eu vivo no fim do site da Ana, como podes ver.", "Nem a Ana tem a certeza porque estou aqui.", "Gosto de pensar que tenho um propósito.", "Só ainda não o encontrei.", "Talvez este site precisasse de um pouco de vida.", "Se calhar é esse o meu propósito.", "Ok, chega de falar de mim."]
+    };
+    const mascotFinal = { en: "Have a nice day!", pt: "Tem um bom dia!" };
+    const onceQueue = mascotOnce.en.map((_, i) => i);
+    let hasIntroduced = false;
+    let currentShown = null;
+
+    const renderShown = () => {
+      if (!currentShown) return;
+      if (currentShown.type === "intro") {
+        mascotBubble.innerHTML = mascotIntro[currentLang] || mascotIntro.en;
+      } else if (currentShown.type === "once") {
+        const list = mascotOnce[currentLang] || mascotOnce.en;
+        mascotBubble.innerHTML = list[currentShown.index];
+      } else {
+        mascotBubble.innerHTML = mascotFinal[currentLang] || mascotFinal.en;
+      }
+    };
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (mascotBubble.classList.contains("visible")) {
+          renderShown();
+        }
+      });
+    });
+
+    let isDone = false;
+
+    mascot.addEventListener("click", () => {
+      if (isDone) return;
+
+      if (!hasIntroduced) {
+        currentShown = { type: "intro" };
+        hasIntroduced = true;
+      } else if (onceQueue.length > 0) {
+        currentShown = { type: "once", index: onceQueue.shift() };
+      } else {
+        currentShown = { type: "final" };
+      }
+      renderShown();
+      mascotBubble.classList.add("visible");
+
+      if (currentShown.type === "final") {
+        isDone = true;
+        mascot.classList.add("done");
+        setTimeout(() => {
+          mascotBubble.classList.remove("visible");
+          mascot.classList.add("walking");
+        }, 3000);
+      }
+    });
+  }
+
   fetch("https://repo-stars.vercel.app/api/stars?repo=a104437ana/sakura-garden")
     .then(r => r.json())
     .then(data => {

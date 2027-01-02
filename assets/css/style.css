@@ -120,6 +120,91 @@ body {
   bottom: 0;
 }
 
+footer {
+  position: relative;
+}
+
+.hero-mascot {
+  position: absolute;
+  top: 0;
+  left: 65%;
+  transform: translate(-50%, -100%);
+  z-index: 2;
+  cursor: pointer;
+}
+
+.hero-mascot.done {
+  cursor: default;
+}
+
+.mascot-img {
+  display: block;
+  width: 72px;
+  height: auto;
+}
+
+@keyframes mascot-walk {
+  0% {
+    transform: translateX(0) scaleX(1);
+  }
+  2% {
+    transform: translateX(0) scaleX(-1);
+  }
+  45% {
+    transform: translateX(30px) scaleX(-1);
+  }
+  55% {
+    transform: translateX(30px) scaleX(-1);
+  }
+  57% {
+    transform: translateX(30px) scaleX(1);
+  }
+  100% {
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+.hero-mascot.walking .mascot-img {
+  animation: mascot-walk 3.5s ease-in-out infinite;
+}
+
+.mascot-bubble {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.85);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  width: max-content;
+  max-width: 130px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 3;
+}
+
+.mascot-bubble a {
+  color: var(--accent);
+  pointer-events: auto;
+}
+
+.mascot-bubble.visible {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+@media (max-width: 1200px) {
+  #contact .section-inner {
+    padding-bottom: 60px;
+  }
+}
+
 .section-inner {
   flex: 1;
   display: flex;
