@@ -128,9 +128,30 @@ document.addEventListener("DOMContentLoaded", () => {
     })
     .catch(() => {});
 
+  const formStatusMessages = {
+    success: { en: "✅ Message sent successfully!", pt: "✅ Mensagem enviada com sucesso!" },
+    error: { en: "⚠️ Something went wrong. Please try another contact method.", pt: "⚠️ Ocorreu um problema. Por favor, tente outro método de contacto." },
+    network: { en: "❌ Network error. Please try again later.", pt: "❌ Erro de rede. Por favor, tente novamente mais tarde." }
+  };
+  let formStatusKind = null;
+  const renderFormStatus = () => {
+    if (!formStatusKind) return;
+    const formStatus = document.getElementById("form-status");
+    formStatus.textContent = formStatusMessages[formStatusKind][currentLang] || formStatusMessages[formStatusKind].en;
+  };
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const formStatus = document.getElementById("form-status");
+      if (formStatus.style.visibility === "visible") {
+        renderFormStatus();
+      }
+    });
+  });
+
   const meuForm = document.getElementById("meuForm");
   meuForm.addEventListener("submit", function(event) {
     event.preventDefault();
+    formStatusKind = null;
     document.getElementById("form-status").style.visibility = "hidden";
     let valido = true;
 
@@ -188,26 +209,22 @@ document.addEventListener("DOMContentLoaded", () => {
         spinner.style.display = "none";
         submitBtn.disabled = false;
         if (response.ok) {
-          formStatus.textContent = currentLang === "pt"
-            ? "✅ Mensagem enviada com sucesso!"
-            : "✅ Message sent successfully!";
+          formStatusKind = "success";
           formStatus.className = "form-status form-status--success";
           form.reset();
         } else {
-          formStatus.textContent = currentLang === "pt"
-            ? "⚠️ Ocorreu um problema. Por favor, tente outro método de contacto."
-            : "⚠️ Something went wrong. Please try another contact method.";
+          formStatusKind = "error";
           formStatus.className = "form-status form-status--error";
         }
+        renderFormStatus();
         formStatus.style.visibility = "visible";
       })
       .catch(() => {
         spinner.style.display = "none";
         submitBtn.disabled = false;
-        formStatus.textContent = currentLang === "pt"
-          ? "❌ Erro de rede. Por favor, tente novamente mais tarde."
-          : "❌ Network error. Please try again later.";
+        formStatusKind = "network";
         formStatus.className = "form-status form-status--error";
+        renderFormStatus();
         formStatus.style.visibility = "visible";
       });
   });

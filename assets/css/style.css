@@ -10,7 +10,7 @@
   --shadow: rgba(0, 0, 0, 0.1);
   --photo-bg: #e8e8e8;
   --success: #1a7a1a;
-  --error: #e91e63;
+  --error: #d32f2f;
   --icon-filter: none;
   color-scheme: light;
 }
@@ -25,7 +25,7 @@
   --shadow: rgba(0, 0, 0, 0.55);
   --photo-bg: #2a2a2e;
   --success: #52c45e;
-  --error: #e91e63;
+  --error: #ef5350;
   --icon-filter: invert(1);
   color-scheme: dark;
 }
@@ -629,6 +629,7 @@ footer {
 .form-status {
   margin-top: 8px;
   font-size: 0.95em;
+  font-weight: bold;
   min-height: 1.5em;
 }
 
