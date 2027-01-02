@@ -32,6 +32,7 @@
 
 * {
   font-family: Arial, Helvetica, sans-serif !important;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
