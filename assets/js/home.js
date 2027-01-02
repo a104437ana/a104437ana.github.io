@@ -131,6 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const meuForm = document.getElementById("meuForm");
   meuForm.addEventListener("submit", function(event) {
     event.preventDefault();
+    document.getElementById("form-status").style.visibility = "hidden";
     let valido = true;
 
     const nome = document.getElementById("nome");
